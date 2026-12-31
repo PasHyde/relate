@@ -27,81 +27,38 @@ total = len(set(shingle1)) + len(set(shingle2))
 print((2 * intersection / total) * 100 if total > 0 else 0)
 75.0
 ```
-or 
-```python
-# An example of using the token-based metrics
-from relate import shingle, metrics
-# Select the shingle length 
-shingle.length = 2
-# Select the shingle type: 'letters' or 'words'
-metrics.shingle = shingle.select['letters']
-# Select preferable token-based metrics from three options: 'jaccard', 'overlap', 'sorensen_dice'
-measure = metrics.select['sorensen_dice']
-print(measure(text1, text2))
-58.333333
-```
-The matrixes module automatically arranges the estimated values into a symmetric matrix. All punctuation marks and capitals should be removed from the texts and the pronunciation standardized. The data should be arranged as following:
+
+The distance matrix method automatically arranges the estimated values into a symmetric matrix. The input data should be arranged as follows:
 
 ```python
-text1 = 'the fox jumps'
-text2 = 'the fox waits'
-text3 = 'one fox jumps'
-text4 = 'second fox waits'
+text1 = 'The quick brown fox jumps over the lazy dog'
+text2 = 'The slow brown fox jumps over the lazy dog'
+text3 = 'The brown fox jumps over the lazy cat'
+text4 = 'The quick brown fox jumps over the lazy cat'
+
 # Arrange all texts into two tuples:
-texts1 = (text1,text2,text3,text4)
-texts2 = (text1,text2,text3,text4)
+texts = (text1,text2,text3,text4)
 # Names or IDs of the analyzed texts
-matrixes.names = ('text1','text2','text3','text4')
+names = ('text1','text2','text3','text4')
 ```
-The module returns a similarity matrix (values taken directly from the string metrics), a distance matrix (1-string metric) with or without standardizing function:
-![image](https://user-images.githubusercontent.com/79587588/114005450-38afd400-9868-11eb-97ff-dca35310751a.png) 
-estimated value - mean / standard deviation
-```python
-from relate import shingle, metrics, matrixes
-# Select the shingle length
-shingle.length = 2
-# Select the shingle type
-metrics.shingle = shingle.select['letters']
-# Select used similarity metrics
-measure = metrics.select['sorensen_dice']
-# Select the type of values used in the matrix: 'similarity', 'distance', 'st_similarity', 'st_distance'.
-matrix = matrixes.select['distance']
-result = matrix(measure,texts1, texts2)
-print(result)
-            text_1     text_2     text_3     text_4
-text_1   0.000000  41.666667  16.666667  70.370370
-text_2  41.666667   0.000000  58.333333  33.333333
-text_3  16.666667  58.333333   0.000000  62.962963
-text_4  70.370370  33.333333  62.962963   0.000000
-```
-Symmetric matrix organizes and visualizes the data in a clear manner. However, one may wish to manipulate the output. For instance, some require the upper half of the matrix only:
+
+The method returns a distance matrix (values taken directly from the string metrics) using the Pandas DataFrame:
 
 ```python
-import numpy as np
-print(np.triu(result))
-[[ 0.       41.666667 16.666667 70.37037 ]
- [ 0.        0.       58.333333 33.333333]
- [ 0.        0.        0.       62.962963]
- [ 0.        0.        0.        0.      ]]
+DM = [[100 - sorensen_dice(a, b) for a in texts] for b in texts]
+if names is None:
+    names = [f"text_{i+1}" for i in range(len(texts))]
+matrix = (pd.DataFrame(DM, columns=names, index=names))
+print(matrix)
+           text1      text2      text3  text4
+text1   0.000000  25.000000  33.333333   12.5
+text2  25.000000   0.000000  33.333333   37.5
+text3  33.333333  33.333333   0.000000   20.0
+text4  12.500000  37.500000  20.000000    0.0
 ```
-Or print the data as condensed matrix using scipy:
 
+This matrix can then be used to construct a network. Relate generates networks using the NeighborNet algorithm:
 ```python
-import scipy.spatial.distance as ssd
-result = ssd.squareform(result)
-print(result)
-[41.666667 16.666667 70.37037  58.333333 33.333333 62.962963]
+<img width="2000" height="1386" alt="Network" src="https://github.com/user-attachments/assets/6a922106-d66e-41fc-8357-7d23e7ef6668" />
+
 ```
-
-This, on the other hand, can be used as input in scipy hierarchical clustering algorithms: 
-
-```python
-from matplotlib import pyplot as plt
-import scipy.cluster.hierarchy as sch
-
-dendrogram = sch.dendrogram(sch.linkage(result, method='ward'), labels = names, leaf_font_size= 10, orientation = 'top',
-                      color_threshold = 2, leaf_rotation=45)
-plt.show()
-```
-![image](https://user-images.githubusercontent.com/79587588/114025796-3193c080-987e-11eb-84c5-fb224ca04662.png)
-
