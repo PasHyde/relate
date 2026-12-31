@@ -4,23 +4,15 @@ Relate is an open-source Python package for investigating the relationships betw
 
 The package contains the following methods: 
 
-The shingle method divides or tokenizes the texts into shingles of character or word length k, specified by a user. For more information about the shingling method, see [here](https://en.wikipedia.org/wiki/W-shingling).
+The shingle method divides or tokenizes a text into shingles of word length k, as specified by the user. For more information about the shingling method, see [here](https://en.wikipedia.org/wiki/W-shingling).
 
 ```python
-from relate import shingle
-# Select the shingle length 
-shingle.length = 2
-# Select the shingle type: 'letters' or 'words'
-shingle = shingle.select['letters']
-text = 'the fox jumps' 
-print(shingle(text))
-['th', 'he', 'e ', ' f', 'fo', 'ox', 'x ', ' j', 'ju', 'um', 'mp', 'ps']
-```
-or 
-```python
-shingle = shingle.select['words']
-print(shingle(text))
-['the fox', 'fox jumps']
+length = 2
+string = 'The quick brown fox jumps over the lazy dog'
+words = string.split()
+shingle = [' '.join(words[i:i + length]) for i in range(len(words) - (length - 1))]
+print(shingle)
+['The quick', 'quick brown', 'brown fox', 'fox jumps', 'jumps over', 'over the', 'the lazy', 'lazy dog']
 ```
 
 The similarity between pairs of strings is estimated by using character-based string metrics Levenshtein and Hamming similarity or token-based string metrics Jaccard similarity coefficient, Sorensen-Dice, and Overlap coefficient. Character-based metrics estimate the similarities directly from strings without using the shingling module. When applying the token-based methods, the shingling module is used, converting each string into a set and the shingles to elements of that set. For more information about the used string metrics, see [here](https://en.wikipedia.org/wiki/String_metric).
