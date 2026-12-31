@@ -61,7 +61,7 @@ text3  33.333333  33.333333   0.000000   20.0
 text4  12.500000  37.500000  20.000000    0.0
 ```
 
-This matrix can then be used to construct a network. Relate generates networks using the NeighborNet algorithm. This algorithm has been proven to handle large, complicated manuscript traditions [Hyytiäinen, McCollum and Finney 2026](https://academic.oup.com/dsh/article/41/2/759/8540381). For more about the algorithm used, see [here](https://en.wikipedia.org/wiki/Neighbor-net).
+This matrix can then be used to construct a network. Relate generates networks using the NeighborNet algorithm. This algorithm has been proven to handle large, complicated manuscript traditions ([Hyytiäinen, McCollum and Finney 2026](https://academic.oup.com/dsh/article/41/2/759/8540381)). For more about the algorithm used, see [here](https://en.wikipedia.org/wiki/Neighbor-net).
 
 <img width="2000" height="1386" alt="Network" src="https://github.com/user-attachments/assets/3d9d26e9-4f4a-48ae-b0fe-533aa60b99e4" />
 
