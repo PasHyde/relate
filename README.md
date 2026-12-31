@@ -58,7 +58,7 @@ text4  12.500000  37.500000  20.000000    0.0
 ```
 
 This matrix can then be used to construct a network. Relate generates networks using the NeighborNet algorithm:
-```python
-<img width="2000" height="1386" alt="Network" src="https://github.com/user-attachments/assets/6a922106-d66e-41fc-8357-7d23e7ef6668" />
 
-```
+<img width="2000" height="1386" alt="Network" src="https://github.com/user-attachments/assets/3d9d26e9-4f4a-48ae-b0fe-533aa60b99e4" />
+
+
