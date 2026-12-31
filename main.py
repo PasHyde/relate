@@ -1,7 +1,7 @@
 
 #the paths to the text files
-Text1 = open(r"C:\path\to\the\file.txt, encoding="utf-8").read()
-Text2 = open(r"C:\path\to\the\file.txt, encoding="utf-8").read()
+Text1 = open(r"C:\path\to\the\file.txt", encoding="utf-8").read()
+Text2 = open(r"C:\path\to\the\file.txt", encoding="utf-8").read()
 .
 .
 .
