@@ -15,7 +15,7 @@ print(shingle)
 ['The quick', 'quick brown', 'brown fox', 'fox jumps', 'jumps over', 'over the', 'the lazy', 'lazy dog']
 ```
 
-The similarity between pairs of strings is estimated by using character-based string metrics Levenshtein and Hamming similarity or token-based string metrics Jaccard similarity coefficient, Sorensen-Dice, and Overlap coefficient. Character-based metrics estimate the similarities directly from strings without using the shingling module. When applying the token-based methods, the shingling module is used, converting each string into a set and the shingles to elements of that set. For more information about the used string metrics, see [here](https://en.wikipedia.org/wiki/String_metric).
+The distance between pairs of tokenized strings is estimated using the token-based string metric, the Sørensen-Dice coefficient. This string metric has been found to be the most useful when applied to textual data ([Hyytiäinen 2023](https://academic.oup.com/dsh/article/38/1/151/6599052)). For more information about the used string metrics, see [here](https://en.wikipedia.org/wiki/String_metric).
 
 ```python
 # An example of using the character-based metrics
