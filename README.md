@@ -2,7 +2,7 @@
 
 Relate is an open-source Python package for investigating the relationships between different versions of a text. 
 
-It was designed to handle the most complicated textual histories in the world, such as the different New Testament manuscript traditions.
+It was designed to handle the most complicated textual histories in the world, such as the different New Testament manuscript traditions. Relate can automatically process vast amounts of textual data efficiently, without unnecessary user intervention. 
 
 It takes a plain-text file as input, estimates distances between strings (texts) using token-based string similarity metrics, generates a symmetric matrix of pairwise distances between the strings, and returns a network that depicts the relationships between different versions (e.g., manuscripts) of a text.
 
