@@ -18,14 +18,14 @@ print(shingle)
 The distance between pairs of tokenized strings is estimated using the token-based string metric, the Sørensen-Dice coefficient. This string metric has been found to be the most useful when applied to textual data ([Hyytiäinen 2023](https://academic.oup.com/dsh/article/38/1/151/6599052)). For more information about the used string metrics, see [here](https://en.wikipedia.org/wiki/String_metric).
 
 ```python
-# An example of using the character-based metrics
-from relate import metrics
-text1 = 'the fox jumps'
-text2 = 'the fox waits'
-# Select preferable character-based metrics from two options: 'levenshtein', 'hamming'
-measure = metrics.select['levenshtein']
-print(measure(text1, text2))
-69.23076923076923
+string_a = 'The quick brown fox jumps over the lazy dog'
+string_b = 'The slow brown fox jumps over the lazy dog'
+shingle1 = shingle(string_a)
+shingle2 = shingle(string_b)
+intersection = len(set(shingle1) & set(shingle2))
+total = len(set(shingle1)) + len(set(shingle2))
+print((2 * intersection / total) * 100 if total > 0 else 0)
+75.0
 ```
 or 
 ```python
