@@ -1,9 +1,10 @@
 # relate
 
-Relate is an open-source Python package for investigating the relationships between different versions of a text. It takes a plain text file as input, estimates similarities between strings (texts) using token-based string similarity metrics, generates a symmetric matrix of pairwise distances between the strings, and returns a network that depicts the relationships between different versions (e.g., manuscripts) of a text.
+Relate is an open-source Python package for investigating the relationships between different versions of a text. It takes a plain text file as input, estimates distances between strings (texts) using token-based string similarity metrics, generates a symmetric matrix of pairwise distances between the strings, and returns a network that depicts the relationships between different versions (e.g., manuscripts) of a text.
 
+The package contains the following methods: 
 
-The shingle module divides or tokenizes the texts into shingles of character or word length k, specified by a user. For more information about the shingling method, see [here](https://en.wikipedia.org/wiki/W-shingling).
+The shingle method divides or tokenizes the texts into shingles of character or word length k, specified by a user. For more information about the shingling method, see [here](https://en.wikipedia.org/wiki/W-shingling).
 
 ```python
 from relate import shingle
